@@ -1,26 +1,27 @@
-# Supabase Task API
+# Multi-Tenant Invoice Guard
 
-Supabase/Postgres task backend with row-level security, indexed queries, and a small JavaScript client using PostgREST.
+![screenshot](assets/screenshot.svg)
 
-![Project screenshot](assets/screenshot.svg)
+## Industry problem
+One missed WHERE clause in multi-tenant SaaS leaks another customer data; browser-side org filters are optional because the anon key is public.
+
+## Solution
+Supabase Postgres schema with Row Level Security, is_member() helper, role checks and audit log, plus a frontend proving Org A cannot see Org B rows.
 
 ## Architecture
-Postgres schema + RLS policies (`auth.uid() = owner_id`) → PostgREST → typed JS client with validation and error mapping.
+Organizations + memberships + invoices + audit_log; RLS on every tenant table; private.is_member() helper; admin-only delete; indexed org_id.
 
 ## Run
 ```bash
-cp .env.example .env  # add your Supabase URL + anon key, run sql/schema.sql in SQL editor
+node tests/client.test.js
+# apply sql/schema.sql in Supabase SQL editor
 ```
 
-## Test
-```bash
-node --test tests/*.test.js
-```
+## Live demo
+GitHub Pages (enable Settings → Pages → Deploy from branch → main / root): https://umerhamodi.github.io/supabase-task-api/
 
-## What this demonstrates
-- Production-style structure, validation and error handling
-- Automated tests with no paid service required for the demo
-- Clear configuration through environment variables where applicable
-- Honest scope: demo data is labelled and no fake customers or metrics are claimed
+## Research references
+- https://leakcade.com/guides/multi-tenant-data-isolation/
+- https://dev.to/whoffagents/postgresql-row-level-security-with-supabase-multi-tenant-data-isolation-216l
 
-Built by Muhammad Umer Mubarik.
+Demo/sample data only where labelled. MIT License.

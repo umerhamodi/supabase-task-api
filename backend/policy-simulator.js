@@ -1,0 +1,1 @@
+function canSee(userOrg,rowOrg){return userOrg===rowOrg} module.exports={canSee};
